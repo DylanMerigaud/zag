@@ -1,4 +1,9 @@
-export type { FocusOutsideEvent, InteractOutsideEvent, PointerDownOutsideEvent } from "@zag-js/dismissable"
+export type {
+  FocusOutsideEvent,
+  InteractOutsideEvent,
+  LayerDismissEvent,
+  PointerDownOutsideEvent,
+} from "@zag-js/dismissable"
 export { anatomy } from "./drawer.anatomy"
 export { connect } from "./drawer.connect"
 export { machine } from "./drawer.machine"

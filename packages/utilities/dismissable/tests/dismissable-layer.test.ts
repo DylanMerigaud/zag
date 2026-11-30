@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 
 import { noop } from "@zag-js/utils"
-import { afterEach, describe, expect, test, vi } from "vitest"
+import { afterEach, describe, expect, expectTypeOf, test, vi } from "vitest"
+import type { DismissableElementHandlers, LayerDismissEvent, LayerDismissEventDetail } from "../src"
 import { trackDismissableElement } from "../src/dismissable-layer"
 import { layerStack } from "../src/layer-stack"
 
@@ -132,5 +133,12 @@ describe("trackDismissableElement", () => {
     pressEscape()
     expect(onDismiss).not.toHaveBeenCalled()
     expect(layerStack.isTopMost(node)).toBe(false)
+  })
+
+  test("exports the event type of onRequestDismiss", () => {
+    expectTypeOf<Parameters<NonNullable<DismissableElementHandlers["onRequestDismiss"]>>>().toEqualTypeOf<
+      [event: LayerDismissEvent]
+    >()
+    expectTypeOf<LayerDismissEvent["detail"]>().toEqualTypeOf<LayerDismissEventDetail>()
   })
 })

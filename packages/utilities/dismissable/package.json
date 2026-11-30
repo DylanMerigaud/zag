@@ -23,6 +23,7 @@
     "build": "tsdown",
     "test": "vitest",
     "lint": "oxlint src",
+    "typecheck": "tsc --noEmit",
     "test-ci": "pnpm test --ci --runInBand -u",
     "test-watch": "pnpm test --watchAll",
     "prepack": "clean-package",
